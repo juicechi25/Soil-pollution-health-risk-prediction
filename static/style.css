@@ -1,0 +1,34 @@
+:root {
+  color: #22332a;
+  background: #f4f7f1;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+body { margin: 0; }
+main { max-width: 50rem; margin: 0 auto; padding: 2rem 1rem; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; }
+form, section { padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid #cbd7ca; border-radius: .75rem; background: white; }
+fieldset { border: 0; margin: 0 0 1.25rem; padding: 0; min-width: 0; }
+legend { font-weight: 700; margin-bottom: .5rem; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .8rem 1rem; }
+label { display: grid; gap: .25rem; align-content: start; }
+input, select, button { font: inherit; color: inherit; padding: .45rem .6rem; border: 1px solid #738677; border-radius: .3rem; }
+input, select { min-width: 0; background: white; }
+button { cursor: pointer; background: #eef4eb; }
+button[type="submit"] { background: #285b43; color: white; }
+button:disabled { opacity: .65; cursor: wait; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+dt { font-weight: 650; }
+dd { margin: 0 0 .5rem; }
+
+.portal-nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: .6rem 1.25rem; margin-bottom: 2rem; }
+.portal-nav a { color: #285b43; text-underline-offset: .2em; }
+.portal-nav a:first-child { margin-right: auto; font-weight: 700; }
+.portal-nav [aria-current="page"] { color: inherit; font-weight: 700; }
+.portal-options section { display: flex; flex-direction: column; align-items: flex-start; }
+.portal-options h2, .area-summary h2 { margin-top: 0; }
+.portal-options p { margin-top: 0; }
+.portal-link { display: inline-block; margin-top: auto; padding: .5rem .75rem; border-radius: .3rem; background: #285b43; color: white; }
+.area-summary { margin-top: 1rem; }
+.area-summary table { border-collapse: collapse; width: 100%; }
+.area-summary th, .area-summary td { text-align: left; padding: .45rem .25rem; border-bottom: 1px solid #cbd7ca; }
+.area-summary td, .area-summary th:last-child { text-align: right; }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industry portal | Is That Good Dirt?</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main>
+    {% include "navigation.html" %}
+    <header>
+      <h1>Industry portal</h1>
+      <p>Enter soil measurements and select the nearby industry to explore how the demo model classifies a site scenario.</p>
+    </header>
+    <form id="prediction-form" aria-describedby="example-description">
+      <p id="example-description">The form starts with an example scenario. Replace its values with your own or reset it to run the example again.</p>
+      <fieldset>
+        <legend>Measurements</legend>
+        <div class="fields">
+          {% for name, (label, minimum, maximum, _) in numbers.items() %}
+          <label>{{ label }}
+            <input name="{{ name }}" type="number" value="{{ example[name] }}" min="{{ minimum }}"
+              {% if maximum is not none %}max="{{ maximum }}"{% endif %} step="any" required>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Site conditions</legend>
+        <div class="fields">
+          {% for name, label in labels.items() %}
+          <label>{{ label }}
+            <select name="{{ name }}" required>
+              <option value="">Select a value</option>
+              {% for option in categories[name] %}
+              <option value="{{ option }}" {% if option == example[name] %}selected{% endif %}>{{ option }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button type="submit">Run prediction</button>
+        <button type="reset">Reset example</button>
+      </div>
+    </form>
+    <p id="status" role="status"></p>
+    <section id="result" aria-labelledby="prediction" hidden>
+      <h2 id="prediction" tabindex="-1"></h2>
+      <p>These scores reflect the model’s preference among the dataset’s disease labels. They do not estimate anyone’s chance of developing a disease.</p>
+      <ol id="scores"></ol>
+      <details open>
+        <summary>Inputs used</summary>
+        <dl id="inputs"></dl>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

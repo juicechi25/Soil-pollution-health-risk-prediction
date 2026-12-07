@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Everyday portal | Is That Good Dirt?</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    {% include "navigation.html" %}
+    <header>
+      <h1>Everyday portal</h1>
+      <p>Search for places reported to the NSW Environment Protection Authority (EPA) because of possible land contamination.</p>
+    </header>
+    <form action="{{ url_for('everyday') }}" method="get">
+      <label for="suburb">NSW suburb
+        <input id="suburb" name="suburb" list="suburbs" value="{{ suburb }}"
+          placeholder="e.g. Parramatta" required maxlength="80">
+      </label>
+      <datalist id="suburbs">
+        {% for name in suggestions %}<option value="{{ name }}">{% endfor %}
+      </datalist>
+      <p><button type="submit">Search suburb</button></p>
+    </form>
+    {% if suburb %}
+    <section class="area-summary" aria-labelledby="area-summary-title">
+      {% if matches %}
+      <h2 id="area-summary-title">Notified sites in {{ matches[0].Suburb }}</h2>
+      <p>{{ matches|length }} {{ 'record' if matches|length == 1 else 'records' }} in the NSW EPA snapshot.</p>
+      {% for site in matches %}
+      <article>
+        <h3>{{ site.SiteName or 'Unnamed site' }}</h3>
+        {% if site.SiteStreet %}<p>{{ site.SiteStreet }}</p>{% endif %}
+        {% if site.ManagementClass %}
+        {% set explanation = status_explanations.get(site.ManagementClass) %}
+        {% if explanation %}
+        <p><strong>What this means</strong><br>{{ explanation }}</p>
+        {% endif %}
+        <details>
+          <summary>Official EPA status</summary>
+          <p>{{ site.ManagementClass }}</p>
+          <p><a href="{{ status_guide }}">NSW EPA guide to site statuses</a></p>
+        </details>
+        {% endif %}
+      </article>
+      {% endfor %}
+      {% else %}
+      <h2 id="area-summary-title">No matching notified sites</h2>
+      <p>No sites were found in the snapshot for “{{ suburb }}”. Check the suburb spelling or use the EPA’s public record.</p>
+      {% endif %}
+    </section>
+    {% endif %}
+    <p>Source: <a href="{{ snapshot.source }}">NSW EPA notified-sites dataset</a>, retrieved {{ snapshot.retrieved_at }}.
+      A suburb with no listed sites may still contain contaminated land.</p>
+    <p><a href="https://app.epa.nsw.gov.au/prclmapp/">Search the NSW EPA contaminated land public record</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<nav class="portal-nav" aria-label="Portal navigation">
+  <a href="{{ url_for('home') }}" {% if active == 'home' %}aria-current="page"{% endif %}>Is That Good Dirt?</a>
+  <a href="{{ url_for('everyday') }}" {% if active == 'everyday' %}aria-current="page"{% endif %}>Everyday</a>
+  <a href="{{ url_for('industry') }}" {% if active == 'industry' %}aria-current="page"{% endif %}>Industry</a>
+</nav>

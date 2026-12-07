@@ -8,3 +8,5 @@ wnn_soil_model.pkl
 stack_model.pkl.zip
 *.ipynb
 *.csv
+.venv/
+artifacts/
